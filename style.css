@@ -91,3 +91,82 @@ blockquote button{flex:none;font-weight:750;border-radius:10px;padding:7px 14px;
 blockquote button:hover{background:var(--ink);color:white}
 summary{gap:12px}
 @media(max-width:850px){blockquote{flex-direction:column;align-items:start;gap:15px;padding:16px}.extra{font-size:16px}}
+
+/* Language navigation */
+.bar{gap:18px}
+.bar nav{gap:clamp(15px,2vw,32px);margin-left:auto}
+.book-link{color:var(--blue);font-weight:820}
+.book-link:hover,.lesson a:hover,.back:hover{text-decoration:underline}
+.language{position:relative;border:0;margin-left:auto;z-index:5}
+.language summary{align-items:center;gap:7px;font-size:16px;padding:10px 0}
+.language summary:after{content:"";border:solid;border-width:0 2px 2px 0;width:6px;height:6px;transform:rotate(45deg);margin:-4px 2px 0 3px}
+.language[open] summary:after{transform:rotate(225deg);margin-top:4px}
+.language div{position:absolute;right:0;top:100%;display:grid;width:162px;border:var(--line);background:white;border-radius:16px;box-shadow:4px 4px;padding:6px}
+.language a{padding:10px 13px;border-radius:10px}
+.language a[aria-current=true]{background:#ffdf59}
+.language a:hover{background:#e3edff;text-decoration:none}
+.availability{margin:22px 0 0;color:#50505b;font-size:16px}
+.guide-link{display:flex;align-items:center;gap:20px;padding:22px 26px;margin-top:30px;border:var(--line);border-radius:18px;background:#ffe67b;box-shadow:4px 4px}
+.guide-link b{display:block;font-weight:850;font-size:23px}
+.guide-link svg:not([hidden]){margin-left:auto;flex:none;width:30px;height:30px}
+.guide-link:hover{transform:translateY(-2px)}
+html:not(:lang(ko)) body{font-family:system-ui,sans-serif;letter-spacing:0;word-break:normal;overflow-wrap:anywhere}
+html:not(:lang(ko)) h1{font-size:clamp(42px,4.85vw,66px);letter-spacing:-.055em;line-height:1.24}
+html:lang(en) h1{font-size:min(6vw,84px);line-height:1.1}
+html:not(:lang(ko)) h2{letter-spacing:-.035em}
+html:not(:lang(ko)) h3{font-family:P,sans-serif}
+html:not(:lang(ko)) .actions>*{font-size:16px;padding:13px 16px}
+html:not(:lang(ko)) .bar{font-size:15px}
+html:not(:lang(ko)) #choices button{font-family:P,sans-serif}
+html:not(:lang(ko)) #options a{overflow-wrap:anywhere}
+.book{max-width:960px}
+.back{display:inline-block;margin-top:35px;font-weight:780}
+.bookhead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}
+.bookhead img{width:29%}
+.bookhead p{font-size:21px}
+.bookhead h1,html:not(:lang(ko)) .bookhead h1{font-size:clamp(38px,5.4vw,68px);white-space:normal;margin:0 0 18px}
+.notice{border-left:5px solid #ffcf29;padding:12px 20px;background:#fff2c6}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0}
+.filters button{font-weight:750;border-radius:40px;padding:7px 18px}
+.filters [aria-pressed=true]{background:var(--ink);color:white}
+.lesson{border-top:2px solid;padding:34px 0 6px}
+.lesson small{background:#c8deff}
+.lesson[data-topic="2"] small{background:#ffe67b}
+.lesson[data-topic="3"] small{background:#ffc4d9}
+.lesson h2{font-size:clamp(25px,3vw,34px);margin:14px 0 8px}
+.lesson p{margin-bottom:20px;color:#50505b}
+.lesson blockquote{background:white;border:var(--line);border-radius:16px;margin-bottom:16px}
+.lesson blockquote[lang=ko]{background:#e3edff}
+.lesson blockquote[lang=ko] span{font-family:P,sans-serif;word-break:keep-all}
+@media(max-width:1120px){
+.bar nav{display:none}.bar .book-link{margin-left:auto}.language{margin-left:6px}
+html:not(:lang(ko)) .actions>*{font-size:14px;padding:12px 10px}
+html:not(:lang(ko)) h3{font-size:32px}
+}
+@media(max-width:850px){
+html:not(:lang(ko)) h1{font-size:min(9.8vw,62px)}
+html:lang(en) h1{font-size:min(12vw,68px)}
+.bar{gap:12px}
+.bookhead img{width:24%}.bookhead p{font-size:17px}
+.filters button{font-size:15px;padding:7px 14px}
+}
+@media(max-width:670px){
+.bar .official{display:none}
+.bar{gap:6px;width:94%}.brand{font-size:19px}.brand img{width:28px}
+.language summary{font-size:13px;gap:4px}
+.book-link{font-size:13px}.bookhead img{display:none}
+.guide-link{padding:16px;gap:12px;font-size:15px}
+.guide-link img{width:32px;height:32px}
+.guide-link b{font-size:19px}
+.guide-link svg:not([hidden]){width:22px}
+html:not(:lang(ko)) .actions>*{font-size:min(3.6vw,15px);padding:12px 2vw}
+html:not(:lang(ko)) .copy p{font-size:15px}
+}
+@media(max-width:390px){
+.brand{font-size:16px;gap:4px}.brand img{width:22px}
+.bar .book-link,.language summary{font-size:12px}
+.language{margin-left:3px}.language summary svg{width:15px}
+}
+.bookhead{padding-top:42px}
+@media(max-width:470px){.filters{gap:6px}.filters button{font-size:13px;padding:7px 10px}}
+@media(max-width:349px){.language summary svg{display:none}}

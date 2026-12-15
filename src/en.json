@@ -1,0 +1,168 @@
+{
+  "lang": "en",
+  "locale": "en_US",
+  "language": "English",
+  "brand": "AI for All",
+  "title": "AI for All · A guide to A guide to three services",
+  "desc": "Compare three A guide to three services and try prompts for everyday life in Korea.",
+  "nav": [
+    "Services",
+    "Examples",
+    "Tips",
+    "FAQ",
+    "Life in Korea",
+    "Official site"
+  ],
+  "hero": [
+    "A guide to three services",
+    "Korean AI",
+    "for ",
+    "everyone.",
+    "Start with a call or a KakaoTalk message.",
+    "Meet three AI services built in Korea.",
+    "Find my AI",
+    "Explore services"
+  ],
+  "sections": [
+    "Meet the three services",
+    "Try asking this",
+    "Get more from AI",
+    "Ask a follow-up in the same chat to refine the answer.",
+    "Frequently asked questions"
+  ],
+  "names": [
+    "A.ll",
+    "톡톡박사",
+    "이음큐브"
+  ],
+  "start": "Open %s",
+  "cards": [
+    "Ask by phone or text. A.ll can call a restaurant for you and help book a table.",
+    "Ask 톡톡박사 in KakaoTalk about public benefits and how to apply.",
+    "Use 이음큐브 on the web to compare options for travel, education and more."
+  ],
+  "questions": [
+    "Call the restaurant and check for a table for four at 6 pm on Saturday.",
+    "I’m looking for my first job. Which youth employment programs could help, and what documents do I need?",
+    "Compare trains and buses from Seoul to Gangneung by time and price."
+  ],
+  "extras": [
+    [
+      "Check availability only",
+      "Don’t book yet. If it’s full, ask about times within 30 minutes either way."
+    ],
+    [
+      "Include deadlines and official notices",
+      "Only list programs accepting applications. Include deadlines and official links. Flag anything you can’t verify."
+    ],
+    [
+      "Include travel to and from the station",
+      "I’m going from Seoul Station to Gyeongpo Beach. Make a table including travel to the terminal and waits for transfers."
+    ]
+  ],
+  "methods": [
+    "Call or text",
+    "Chat in KakaoTalk",
+    "Search and compare online"
+  ],
+  "tips": [
+    [
+      "Not sure what to include?",
+      "For a trip or a meal plan, let AI ask about your needs first.",
+      "Ask me the three most important questions before answering. Ask one at a time and wait for my reply."
+    ],
+    [
+      "Turn a long notice into a checklist",
+      "Remove personal details first. Ask for exact quotes so you can check them.",
+      "Make a table of eligibility, deadlines, documents and submission methods. Quote the notice for each item and mark missing information as “not stated”."
+    ],
+    [
+      "Choosing between options?",
+      "Change the priority to see when the recommendation changes.",
+      "What would you pick to save money? What about to save time? Show the price difference and time saved."
+    ],
+    [
+      "How reliable is the answer?",
+      "Open the sources and check the publisher, date and actual wording.",
+      "Separate verified facts from guesses. Give the original link and date for each fact. Say when you couldn’t check a source."
+    ]
+  ],
+  "faq": [
+    [
+      "What is AI for All?",
+      "A Korean initiative led by the Ministry of Science and ICT and NIPA with groups led by SKT, Kakao and KT."
+    ],
+    [
+      "Is it free?",
+      "The initiative offers free AI access to Korean citizens. Check eligibility with each provider. Phone charges and purchases such as tickets may cost extra."
+    ],
+    [
+      "How do I get started?",
+      "Choose a service above. Check the official guide for device options and registration requirements."
+    ],
+    [
+      "What should I keep private?",
+      "Leave out passwords, verification codes and identity numbers. Confirm eligibility and deadlines with the agency in charge."
+    ]
+  ],
+  "footer": [
+    "An independent guide to Korea’s AI for All initiative.",
+    "Source · AI for All",
+    "Back to top ↑"
+  ],
+  "ui": [
+    "How do you prefer to ask?",
+    "Try %s",
+    "Choose again",
+    "Close",
+    "Copy prompt",
+    "Copied!",
+    "Copy selection",
+    "Copy text",
+    "Language",
+    "Home",
+    "Copy Korean"
+  ],
+  "guide": [
+    "Life in Korea",
+    "From parcel updates to school notices, try these everyday prompts in Korean.",
+    "Replace the examples in brackets. Remove names, contact details and addresses before pasting any text.",
+    "All",
+    "Daily life",
+    "Transport",
+    "School & work",
+    "This guide is multilingual. Language support, sign-up requirements and free access vary by provider. Check before you start."
+  ],
+  "lessons": {
+    "parcel": [
+      "Decode a delivery text",
+      "Remove names, addresses and links before pasting the message.",
+      "Explain this delivery text in simple Korean. List the status, pickup location and what I need to do. Don’t guess missing details."
+    ],
+    "recycling": [
+      "Read a recycling notice",
+      "Use the notice for your building or neighborhood.",
+      "Make a table showing when and where to put out paper, plastic and food waste. If the notice doesn’t say, mark it for confirmation."
+    ],
+    "transfer": [
+      "Find a route with fewer transfers",
+      "Replace the station names with your own.",
+      "Compare the fastest route from [Seoul Station] to [Seongsu Station] with one that has fewer transfers. Include transfer stations, walking time and whether the information is live."
+    ],
+    "taxi": [
+      "Tell a taxi driver where to stop",
+      "Check the landmark and exit number first.",
+      "Write one short, polite sentence in Korean asking a taxi driver to drop me near [Gwanghwamun Station, Exit 2]."
+    ],
+    "school": [
+      "Read a school notice",
+      "Remove the child’s name and class before pasting the notice.",
+      "Turn this notice into a checklist of supplies, deadlines and replies needed from a guardian. Keep dates as written."
+    ],
+    "meeting": [
+      "Reschedule a meeting",
+      "Replace the dates and times with your own.",
+      "Write a polite two-sentence message in Korean asking to move the meeting from [Tuesday at 2 pm] to [Wednesday at 10 am]. Don’t invent a reason."
+    ]
+  }
+}

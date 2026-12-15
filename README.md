@@ -11,3 +11,25 @@
 ## 글꼴
 
 GuideSans는 Pretendard 1.3.9에서 이 페이지에 필요한 글자를 추려 이름을 바꾼 글꼴입니다. [SIL Open Font License 1.1](LICENSE.txt)은 글꼴에 적용됩니다.
+
+## 언어와 생활 가이드
+
+| 언어 | 홈 | 생활 가이드 |
+| --- | --- | --- |
+| 한국어 | [홈](index.html) | [생활 가이드](guide.html) |
+| English | [Home](en.html) | [Life in Korea](guide-en.html) |
+| 日本語 | [ホーム](ja.html) | [韓国生活ガイド](guide-ja.html) |
+| 简体中文 | [首页](zh-hans.html) | [韩国生活指南](guide-zh-hans.html) |
+| 繁體中文 | [首頁](zh-hant.html) | [韓國生活指南](guide-zh-hant.html) |
+
+언어 전환은 페이지별 고정 주소를 사용합니다. 외부 서비스의 언어 및 가입 정책은 제공사에서 확인하세요.
+
+## 콘텐츠 수정
+
+HTML은 생성 결과입니다. Python 3.9 이상에서 추가 패키지 없이 실행할 수 있습니다.
+
+1. 문구를 바꾸려면 `src/ko.json`, `en.json`, `ja.json`, `zh-hans.json`, `zh-hant.json`에서 같은 항목을 수정합니다.
+2. 생활 가이드에 글을 더하려면 `src/topics.json`에 영문 소문자 식별자와 주제 번호(1 생활, 2 이동, 3 학교·직장)를 추가합니다. 각 언어의 `lessons`에 같은 식별자로 제목, 사용법, 질문의 배열을 넣습니다. 한국어 질문은 각 언어 페이지에 자동으로 함께 표시합니다. 글 주소는 `guide-en.html#parcel`처럼 식별자를 붙입니다.
+3. 언어를 추가하려면 `src/en.json`을 새 언어 파일로 복사하고 언어 코드, 로케일, 문구를 번역합니다. 파일명은 소문자로 씁니다. 서비스명과 주소를 대조합니다. 문구에는 신뢰할 수 있는 텍스트만 사용하세요.
+4. `python3 src/build.py`로 홈과 가이드를 생성합니다. 공유 이미지는 `src/share.html`의 previews 사전에 문구를 넣고 `src/share.html?guide-en`처럼 열어 1200×630으로 캡처합니다. 파일명은 `share-guide-en.png` 형식입니다. 한국어 홈은 `og.png`를 씁니다.
+5. `python3 src/check.py`로 링크와 이미지 규격을 확인합니다. 생성한 HTML과 정적 자산을 소스와 함께 커밋합니다.

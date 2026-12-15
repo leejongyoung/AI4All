@@ -1,0 +1,8 @@
+{
+  "defs": "<svg hidden xmlns=\"http://www.w3.org/2000/svg\"><defs>\n<symbol id=\"out\" viewBox=\"0 0 24 24\"><path d=\"M5 19 19 5M6 5h13v13\"/></symbol>\n<symbol id=\"arrow\" viewBox=\"0 0 24 24\"><path d=\"M3 12h18m-8-8 8 8-8 8\"/></symbol>\n<symbol id=\"magic\" viewBox=\"0 0 24 24\"><path d=\"M10 4Q11 13 19 14Q11 15 10 23Q9 15 1 14Q9 13 10 4ZM19 1v6m-3-3h6\"/></symbol>\n</defs></svg>\n",
+  "icons": [
+    "<svg class=\"pic\" viewBox=\"0 0 80 80\"><path fill=\"#fff\" d=\"M12 15 26 7Q31 4 34 12L40 26Q42 30 34 37Q38 46 47 50L56 43Q59 41 64 45L75 56Q80 62 65 72C47 84-5 32 12 15Z\"/><path d=\"M52 21q9 1 10 12M51 9q21 1 24 23\"/></svg>",
+    "<svg class=\"pic\" viewBox=\"0 0 80 80\"><path fill=\"white\" d=\"M5 37C5-3 75-3 75 37Q75 67 34 66L15 75 19 60Q5 52 5 37Z\"/><path stroke-width=\"8\" d=\"M24 37h.1m15 0h.1m15 0h.1\"/></svg>",
+    "<svg class=\"pic\" viewBox=\"0 0 80 80\"><path fill=\"white\" d=\"M40 4 73 22V58L40 76 7 58V22ZM7 22 40 40 73 22M40 40V76M24 13 56 31V49\"/></svg>"
+  ]
+}
