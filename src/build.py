@@ -1,5 +1,6 @@
 """Generate self-contained, indexable locale pages with Python 3.9+."""
 import json
+import publications as docs
 from html import escape
 from downloads import downloads, labels
 from pathlib import Path
@@ -60,7 +61,7 @@ def home(d, code):
 <div id="choices" aria-label="{d['nav'][0]}" role="group"></div>
 <div class="sample"><p id="question" aria-live="polite"></p><button id="copy" aria-live="polite">{u[4]}</button></div>
 <label class="extra"><input type="checkbox" id="extend"><span id="hint"></span></label>
-<a class="guide-link" href="{page(code,True)}"><img src="flower.svg" width="44" height="44" alt=""><span><b>{g[0]}</b>{g[1]}</span>{icon('arrow')}</a></section>
+<a class="guide-link" href="{page(code,True)}"><img src="flower.svg?v=4" width="44" height="44" alt=""><span><b>{g[0]}</b>{g[1]}</span>{icon('arrow')}</a></section>
 <section class="wrap block" id="tips">{heading(s[2])}<p class="lead">{s[3]}</p>{tips}</section>
 {downloads(code)}
 <section class="wrap block" id="faq">{heading(s[4])}{faq}</section>
@@ -84,16 +85,26 @@ def handbook(d,code):
 <div class="filters" role="group" aria-label="{g[0]}">{filters}</div>
 {items}{downloads(code)}<p class="availability">{g[7]}</p><a class="back" href="{page(code)}#services">← {d['nav'][0]}</a></div>"""
 
-def build(code,d,guide):
+def build(code,d,guide,kind=None):
     image = "og.png?v=guide-01" if code=="ko" and not guide else "share-"+page(code,guide)[:-5]+".png"
     if guide:
         image += '?v=3'
     n,u,g,f = d['nav'],d['ui'],d['guide'],d['footer']
     title = g[0]+' · '+d['brand'] if guide else d['title']
     desc = g[1] if guide else d['desc']
-    alt = ''.join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{url(k,guide)}">\n' for k,l in langs.items())
-    languages = ''.join(f'<a lang="{l["lang"]}" hreflang="{l["lang"]}" href="{page(k,guide)}" aria-current="{str(k==code).lower()}">{l["language"]}</a>' for k,l in langs.items())
-    nav = ''.join(f'<a href="{page(code) if guide else ""}#{anchor}">{n[i]}</a>' for i,anchor in enumerate(['services','examples','tips','faq']))
+    if kind:
+        title,desc,body = docs.document(code,kind,page(code))
+        title += ' · '+d['brand']
+        image = 'og.png?v=guide-01' if code=='ko' else 'share-'+code+'.png'
+    else:
+        body = handbook(d,code) if guide else home(d,code)
+    def target(k):
+        return docs.file(k,kind) if kind else page(k,guide)
+    def canonical(k):
+        return base+target(k) if kind else url(k,guide)
+    alt = ''.join(f'<link rel="alternate" hreflang="{l["lang"]}" href="{canonical(k)}">\n' for k,l in langs.items())
+    languages = ''.join(f'<a lang="{l["lang"]}" hreflang="{l["lang"]}" href="{target(k)}" aria-current="{str(k==code).lower()}">{l["language"]}</a>' for k,l in langs.items())
+    nav = ''.join(f'<a href="{page(code) if guide or kind else ""}#{anchor}">{n[i]}</a>' for i,anchor in enumerate(['services','examples','tips','faq']))
     data = json.dumps({k:d[k] for k in ('ui','methods','questions','extras')},ensure_ascii=False).replace('<',r'\u003c')
     return f"""<!doctype html>
 <html lang="{d['lang']}"><head>
@@ -102,8 +113,8 @@ def build(code,d,guide):
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
 <meta name="theme-color" content="#fffaef">
-<link rel="canonical" href="{url(code,guide)}">
-{alt}<link rel="alternate" hreflang="x-default" href="{url('ko',guide)}">
+<link rel="canonical" href="{canonical(code)}">
+{alt}<link rel="alternate" hreflang="x-default" href="{canonical('ko')}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{d['locale']}">
 <meta property="og:title" content="{escape(title)}">
@@ -114,20 +125,20 @@ def build(code,d,guide):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{escape(title)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:url" content="{url(code,guide)}">
-<link rel="icon" href="flower.svg">
-<link rel="stylesheet" href="style.css?v=3">
+<meta property="og:url" content="{canonical(code)}">
+<link rel="icon" href="flower.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="flower.png">
+<link rel="stylesheet" href="style.css?v=4">
 <script type="application/json" id="strings">{data}</script>
 <script defer src="app.js?v=2"></script></head>
 <body id="top">{art['defs']}
 <header><div class="wrap bar">
-<a class="brand" href="{page(code) if guide else '#top'}"><img src="flower.svg" width="39" height="39" alt="">{d['brand']}</a>
+<a class="brand" href="{page(code) if guide or kind else '#top'}"><img src="flower.svg?v=4" width="39" height="39" alt="">{d['brand']}</a>
 <nav>{nav}</nav>
 <a class="book-link" href="{page(code,not guide)}">{u[9] if guide else n[4]}</a>
 <details class="language"><summary aria-label="{u[8]} · {d['language']}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>{d['language']}</summary><div>{languages}</div></details>
 <a class="official" href="https://ai4all.go.kr/" target="_blank" rel="noopener">{n[5]} {icon('out')}</a></div></header>
-<main>{handbook(d,code) if guide else home(d,code)}</main>
-<footer><div class="wrap">{f[0]} <a href="{official}">{f[1]}</a><a href="https://ai4all.go.kr/">{n[5]} ↗</a><a href="#top">{f[2]}</a></div></footer>
+<main>{body}</main>
+<footer><div class="wrap">{f[0]} <a href="{official}">{f[1]}</a><a href="https://ai4all.go.kr/">{n[5]} ↗</a><a href="#top">{f[2]}</a>{docs.links(code)}</div></footer>
 </body></html>
 """
 
@@ -138,3 +149,5 @@ for code,d in langs.items():
             assert len(d[key])==len(value),(code,key)
     for guide in (False,True):
         (root/page(code,guide)).write_text(build(code,d,guide),encoding='utf8')
+    for kind in docs.kinds:
+        (root/docs.file(code,kind)).write_text(build(code,d,False,kind),encoding='utf8')

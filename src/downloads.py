@@ -1,4 +1,4 @@
-from html import escape
+import publications as docs
 release='https://github.com/leejongyoung/AI4All/releases/download/'
 labels={
 'ko':('앱과 확장 프로그램','비공식 도우미로 질문을 복사해 세 서비스에서 써 보세요.','개발자 모드로 ZIP을 풀어 설치','macOS 14 이상 · 공증되지 않음','Windows x64 · WebView2 필요 · 미서명 시험판','설치 방법과 제한','확장 프로그램 개인정보 처리방침'),
@@ -11,4 +11,4 @@ def downloads(code):
     files=[('Chrome · Edge','v1.0.1','Chrome.zip'),('macOS','v1.0.0','macOS.dmg'),('Windows','v1.0.0','Windows-x64.exe')]
     items=''.join(f'<a href="{release}{version}/AI4All-{file}"><strong>{name} ↓</strong><span>{note}</span></a>' for (name,version,file),note in zip(files,rest))
     return f'''<section id="download" class="wrap block"><h2><span class="burst">✳</span>{title}</h2><p>{description}</p>
-<div class="downloads">{items}</div><div class="policies"><a href="https://github.com/leejongyoung/AI4All/tree/main/clients">{rest[-2]} ↗</a> · <a href="privacy.html">{rest[-1]}</a></div></section>'''
+<div class="downloads">{items}</div><div class="policies"><a href="https://github.com/leejongyoung/AI4All/tree/main/clients">{rest[-2]} ↗</a> · <a href="{docs.file(code,'privacy')}">{rest[-1]}</a> · <a href="{docs.file(code,'releases')}">{docs.content(code)[0][0]}</a></div></section>'''
