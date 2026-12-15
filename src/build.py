@@ -2,7 +2,7 @@
 import json
 import publications as docs
 from html import escape
-from film import film
+from film import film, spotlight
 from downloads import downloads, labels
 from pathlib import Path
 
@@ -55,7 +55,7 @@ def home(d, code):
 <h1>{h[1]}<br>{h[2]}<em>{h[3]}</em></h1>
 <p>{h[4]}<br>{h[5]}</p>
 <div class="actions"><button class="primary" id="find">{icon('magic')}{h[6]}</button><a class="secondary" href="#services">{h[7]} {icon('arrow')}</a></div></div>
-<img class="friends" src="friends.svg" width="650" height="490" alt=""></div></section>
+{spotlight(code)}</div></section>
 <section class="wrap block" id="services">{heading(s[0])}<div class="cards">{cards}</div>
 <p class="availability">{g[7]} <a href="#download"><u>{labels[code][0]} ↓</u></a></p></section>
 <section class="wrap block" id="examples">{heading(s[1])}
@@ -66,8 +66,9 @@ def home(d, code):
 <section class="wrap block" id="tips">{heading(s[2])}<p class="lead">{s[3]}</p>{tips}</section>
 {film(code)}
 {downloads(code)}
-<section class="wrap block" id="faq">{heading(s[4])}{faq}</section>
-<dialog aria-labelledby="title"><button id="close" aria-label="{u[3]}">×</button><h2 id="title">{u[0]}</h2><div id="options"></div></dialog>"""
+<section class="wrap block" id="faq"><div>{heading(s[4])}<img src="friends.svg" width="650" height="490" alt=""></div><div>{faq}</div></section>
+<dialog aria-labelledby="title"><button id="close" aria-label="{u[3]}">×</button><h2 id="title">{u[0]}</h2><div id="options"></div></dialog>
+<dialog id="cinema" aria-labelledby="film-title"><div><strong>{d['brand']}</strong><button aria-label="{u[3]}">×</button></div></dialog>"""
 
 def handbook(d,code):
     g,u = d['guide'],d['ui']
@@ -129,9 +130,9 @@ def build(code,d,guide,kind=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{canonical(code)}">
 <link rel="icon" href="flower.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="flower.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/json" id="strings">{data}</script>
-<script defer src="app.js?v=2"></script></head>
+<script defer src="app.js?v=3"></script></head>
 <body id="top">{art['defs']}
 <header><div class="wrap bar">
 <a class="brand" href="{page(code) if guide or kind else '#top'}"><img src="flower.svg?v=4" width="39" height="39" alt="">{d['brand']}</a>

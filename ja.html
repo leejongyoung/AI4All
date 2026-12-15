@@ -24,9 +24,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://leejongyoung.github.io/AI4All/ja.html">
 <link rel="icon" href="flower.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="flower.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/json" id="strings">{"ui": ["どの方法が便利ですか？", "おすすめは%s", "選び直す", "閉じる", "質問をコピー", "コピーしました", "選択範囲をコピー", "例文をコピー", "言語", "ホーム", "韓国語をコピー"], "methods": ["電話やSMSで頼む", "カカオトークで相談する", "ウェブで検索・比較する"], "questions": ["お店に電話して、土曜日の午後6時に4人分の席が空いているか確認して。", "初めての就職活動中です。若者向けの就職支援制度と申請に必要な書類を教えて。", "ソウルから江陵まで、鉄道とバスの所要時間と料金を比較して。"], "extras": [["空席の確認だけを依頼する", "まだ予約はしないで。満席なら前後30分以内で空いている時間も聞いて。"], ["締め切りと公式情報を確認する", "受付中の制度だけを挙げ、期限と公式の募集案内へのリンクを付けて。未確認の情報は分けて。"], ["目的地までの総所要時間を比べる", "ソウル駅から江陵の鏡浦海岸まで行きます。ターミナルまでの移動や乗り換えの待ち時間も含めて表にして。"]]}</script>
-<script defer src="app.js?v=2"></script></head>
+<script defer src="app.js?v=3"></script></head>
 <body id="top"><svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -44,7 +44,10 @@
 <h1>AIを身近に、<br>チャンスを<em>みんなに</em></h1>
 <p>電話やカカオトークで気軽に相談。<br>韓国発の3つのAIを紹介します。</p>
 <div class="actions"><button class="primary" id="find"><svg aria-hidden="true"><use href="#magic"/></svg>AIを選ぶ</button><a class="secondary" href="#services">サービス一覧 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-<img class="friends" src="friends.svg" width="650" height="490" alt=""></div></section>
+<div class="spotlight">
+<img src="bloom.webp" width="1000" height="1000" fetchpriority="high" alt="">
+<a href="#film" class="watch" id="watch"><span aria-hidden="true"></span>動画を見る <time datetime="PT20S">0:20</time></a>
+</div></div></section>
 <section class="wrap block" id="services"><h2><span class="burst" aria-hidden="true">✳</span> 3つのAIを比べよう</h2><div class="cards"><article><small>SKT</small><h3>A.ll</h3>
 <svg class="pic" viewBox="0 0 80 80"><path fill="#fff" d="M12 15 26 7Q31 4 34 12L40 26Q42 30 34 37Q38 46 47 50L56 43Q59 41 64 45L75 56Q80 62 65 72C47 84-5 32 12 15Z"/><path d="M52 21q9 1 10 12M51 9q21 1 24 23"/></svg><p>電話やSMSで依頼できます。お店への電話や席の予約を手伝ってくれます。</p>
 <a href="https://all.adot.ai/" target="_blank" rel="noopener">A.llを開く <svg aria-hidden="true"><use href="#out"/></svg></a></article><article><small>Kakao</small><h3>톡톡박사</h3>
@@ -64,8 +67,9 @@
 <video aria-labelledby="film-title" width="1280" height="720" controls playsinline preload="none" poster="promo.jpg" src="promo.mp4"><track kind="subtitles" src="promo-ko.vtt" srclang="ko" label="한국어"><track kind="subtitles" src="promo-en.vtt" srclang="en" label="English"><track kind="subtitles" src="promo-ja.vtt" srclang="ja" label="日本語" default><track kind="subtitles" src="promo-zh-hans.vtt" srclang="zh-hans" label="简体中文"><track kind="subtitles" src="promo-zh-hant.vtt" srclang="zh-hant" label="繁體中文"></video>
 </div></section>
 <section id="download" class="wrap block"><h2><span class="burst">✳</span>アプリと拡張機能</h2><p>韓国語の非公式ツールです。質問をコピーして各サービスで使えます。</p>
-<div class="downloads"><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.1/AI4All-Chrome.zip"><strong>Chrome · Edge ↓</strong><span>ZIPを展開して開発者モードで追加</span></a><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.0/AI4All-macOS.dmg"><strong>macOS ↓</strong><span>macOS 14以上・未公証</span></a><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.0/AI4All-Windows-x64.exe"><strong>Windows ↓</strong><span>Windows x64・WebView2必須・未署名試用版</span></a></div><div class="policies"><a href="https://github.com/leejongyoung/AI4All/tree/main/clients">導入方法と制限 ↗</a> · <a href="privacy-ja.html">拡張機能のプライバシー方針</a> · <a href="releases-ja.html">リリースノート</a></div></section>
-<section class="wrap block" id="faq"><h2><span class="burst" aria-hidden="true">✳</span> よくある質問</h2><details><summary>みんなのAIとは？</summary><p>韓国の科学技術情報通信部と情報通信産業振興院が進める事業です。SKT、カカオ、KTが率いる企業グループが参加しています。</p></details><details><summary>無料ですか？</summary><p>韓国国民向けに無料で提供される事業です。利用条件は各社にご確認ください。通信料や切符代などは別途かかる場合があります。</p></details><details><summary>どこから始められますか？</summary><p>上のサービス一覧から選んでください。端末別の利用方法は公式案内をご覧ください。 <a href="https://ai4all.go.kr/partners.html">公式サイト ↗</a></p></details><details><summary>入力を避けるべき情報は？</summary><p>パスワード、認証コード、身分証番号は入力しないでください。申請条件や期限は担当機関に確認しましょう。</p></details></section>
-<dialog aria-labelledby="title"><button id="close" aria-label="閉じる">×</button><h2 id="title">どの方法が便利ですか？</h2><div id="options"></div></dialog></main>
+<div class="downloads"><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.1/AI4All-Chrome.zip"><strong><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="29" rx="4" fill="#c8deff"/><path d="M3 14h34M9 10h1m4 0h1M17 20l-4 4 4 4m6-8 4 4-4 4"/></svg>Chrome · Edge<i aria-hidden="true">↓</i></strong><span>ZIPを展開して開発者モードで追加</span></a><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.0/AI4All-macOS.dmg"><strong><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="22" rx="3" fill="#ffe67b"/><path d="M2 28h36q-1 6-6 6H8q-5 0-6-6ZM15 17q5 7 10 0" fill="white"/></svg>macOS<i aria-hidden="true">↓</i></strong><span>macOS 14以上・未公証</span></a><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.0/AI4All-Windows-x64.exe"><strong><svg aria-hidden="true" viewBox="0 0 40 40"><rect x="3" y="4" width="34" height="24" rx="3" fill="#ffc4d9"/><path d="M20 28v7m-8 0h16M3 22h34"/></svg>Windows<i aria-hidden="true">↓</i></strong><span>Windows x64・WebView2必須・未署名試用版</span></a></div><div class="policies"><a href="https://github.com/leejongyoung/AI4All/tree/main/clients">導入方法と制限 ↗</a> · <a href="privacy-ja.html">拡張機能のプライバシー方針</a> · <a href="releases-ja.html">リリースノート</a></div></section>
+<section class="wrap block" id="faq"><div><h2><span class="burst" aria-hidden="true">✳</span> よくある質問</h2><img src="friends.svg" width="650" height="490" alt=""></div><div><details><summary>みんなのAIとは？</summary><p>韓国の科学技術情報通信部と情報通信産業振興院が進める事業です。SKT、カカオ、KTが率いる企業グループが参加しています。</p></details><details><summary>無料ですか？</summary><p>韓国国民向けに無料で提供される事業です。利用条件は各社にご確認ください。通信料や切符代などは別途かかる場合があります。</p></details><details><summary>どこから始められますか？</summary><p>上のサービス一覧から選んでください。端末別の利用方法は公式案内をご覧ください。 <a href="https://ai4all.go.kr/partners.html">公式サイト ↗</a></p></details><details><summary>入力を避けるべき情報は？</summary><p>パスワード、認証コード、身分証番号は入力しないでください。申請条件や期限は担当機関に確認しましょう。</p></details></div></section>
+<dialog aria-labelledby="title"><button id="close" aria-label="閉じる">×</button><h2 id="title">どの方法が便利ですか？</h2><div id="options"></div></dialog>
+<dialog id="cinema" aria-labelledby="film-title"><div><strong>みんなのAI</strong><button aria-label="閉じる">×</button></div></dialog></main>
 <footer><div class="wrap">韓国の「모두의 AI」を紹介する非公式ガイドです。 <a href="https://ai4all.go.kr/partners.html">出典・みんなのAI</a><a href="https://ai4all.go.kr/">公式サイト ↗</a><a href="#top">上へ ↑</a><div class="doclinks"><a href="releases-ja.html">リリースノート</a><a href="privacy-ja.html">プライバシーポリシー</a><a href="terms-ja.html">利用規約</a></div></div></footer>
 </body></html>

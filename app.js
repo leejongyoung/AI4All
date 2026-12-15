@@ -104,3 +104,25 @@ document.querySelectorAll('blockquote').forEach(quote => {
   quote.append(control)
   enableCopy(control, source)
 })
+
+// Reuse the inline player so captions, volume and playback position carry over.
+const cinema = get('cinema')
+if (cinema?.showModal) {
+  const player = document.querySelector('#film video')
+  const home = player.parentNode
+  const watch = get('watch')
+  watch.setAttribute('aria-haspopup','dialog')
+  watch.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    cinema.append(player)
+    cinema.showModal()
+    player.play().catch(() => player.focus())
+  }
+  cinema.querySelector('button').onclick = () => cinema.close()
+  cinema.onclick = event => { if (event.target === cinema) cinema.close() }
+  cinema.onclose = () => {
+    player.pause()
+    home.append(player)
+  }
+}

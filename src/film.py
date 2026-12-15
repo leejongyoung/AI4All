@@ -14,3 +14,11 @@ def film(code):
 <div><b>Chrome · 0:20</b><h2 id="film-title">{title}</h2><p>{desc}</p><small>{note}</small></div>
 <video aria-labelledby="film-title" width="1280" height="720" controls playsinline preload="none" poster="promo.jpg" src="promo.mp4">{tracks}</video>
 </div></section>"""
+
+watch = {'ko':'영상 보기','en':'Watch video','ja':'動画を見る','zh-hans':'观看视频','zh-hant':'觀看影片'}
+
+def spotlight(code):
+    return f"""<div class="spotlight">
+<img src="bloom.webp" width="1000" height="1000" fetchpriority="high" alt="">
+<a href="#film" class="watch" id="watch"><span aria-hidden="true"></span>{watch[code]} <time datetime="PT20S">0:20</time></a>
+</div>"""
