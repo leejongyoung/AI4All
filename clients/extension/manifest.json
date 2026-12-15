@@ -1,7 +1,7 @@
 {
   "manifest_version":3,
   "name":"모두의 AI 질문 도우미 (비공식)",
-  "version":"1.0.0",
+  "version":"1.0.1",
   "description":"A.ll, 톡톡박사, 이음큐브에 맞는 질문을 작성하고 복사하세요. 예약 문의, 공고 비교, 교통편 검색 등 6가지 예문과 서비스 바로가기를 제공합니다.",
   "icons":{"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"},
   "action":{"default_popup":"popup.html","default_title":"모두의 AI 질문 도우미","default_icon":{"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"}}

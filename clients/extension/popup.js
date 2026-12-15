@@ -9,6 +9,7 @@ let active
 const key = () => active.id + ':' + task.value
 function render() {
   selected.set(active.id, task.value)
+  get('guide').href = active.guides[Number(task.value)]
   editor.value = drafts.get(key()) ?? active.prompts[Number(task.value)][1]
   get('note').textContent = note
 }
@@ -17,7 +18,6 @@ function selectService(service) {
   Array.from(get('tabs').children).forEach((b,i) => b.setAttribute('aria-pressed',services[i]===active))
   task.replaceChildren(...active.prompts.map(([name],i) => new Option(name, i)))
   task.value = selected.get(active.id) ?? '0'
-  get('guide').href = active.guide
   get('open').href = active.url
   get('open').textContent = active.name + ' 열기 ↗'
   render()

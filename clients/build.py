@@ -56,7 +56,9 @@ def extension(work):
         image(s['id'],128,root/(s['id']+'.png'))
     for n in (16,32,48,128):
         image('guide',n,root/f'icon{n}.png')
-    (root/'services.js').write_text('const services = '+json.dumps(services,ensure_ascii=False,indent=2)+';\n')
+    entries = [dict(s, guides=[guide+'#'+k for k,v in topics.items() if v==i])
+               for i,s in enumerate(services,1)]
+    (root/'services.js').write_text('const services = '+json.dumps(entries,ensure_ascii=False,indent=2)+';\n')
     with zipfile.ZipFile(out/'AI4All-Chrome.zip','w',zipfile.ZIP_DEFLATED) as z:
         for f in sorted(root.iterdir()):
             z.write(f,f.name)

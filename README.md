@@ -6,7 +6,7 @@
 
 ## 실전 질문과 설치 파일
 
-[서비스별 질문 6개](https://leejongyoung.github.io/AI4All/guide.html) · [설치 파일과 체크섬](https://github.com/leejongyoung/AI4All/releases/tag/v1.0.0) · [사용법과 빌드](clients/README.md) · [확장 프로그램 개인정보 처리방침](https://leejongyoung.github.io/AI4All/privacy.html)
+[서비스별 질문 6개](https://leejongyoung.github.io/AI4All/guide.html) · [설치 파일과 체크섬](https://github.com/leejongyoung/AI4All/releases) · [사용법과 빌드](clients/README.md) · [확장 프로그램 개인정보 처리방침](https://leejongyoung.github.io/AI4All/privacy.html)
 
 ## 실행과 배포
 
