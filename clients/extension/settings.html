@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모두의 AI 도우미 · 답변 완료 알림</title>
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="settings.css">
+<main>
+<header><img src="icon48.png" alt=""><strong>모두의 AI 도우미</strong><span>v1.1.0</span></header>
+<h1>답변이 오면 알려 드릴게요</h1>
+<p>알림은 선택 사항입니다. 꺼 두어도 질문을 작성하고 복사할 수 있어요. 켜기 전에 사이트별로 권한을 확인하세요.</p>
+<div id="choices"></div>
+<p>선택한 사이트의 답변 상태만 기기에서 확인합니다. 서비스 이름이 잠금 화면에 보일 수 있어요. 알림을 누르면 해당 탭으로 돌아갑니다.</p>
+<p>탭을 열어 두세요. 취소하거나 사이트 화면이 바뀌면 알림이 오지 않을 수 있습니다. 톡톡박사는 로그인 후 사용하며 알림은 시험 기능입니다.</p>
+<div class="tools"><button id="test" disabled>테스트 알림 보내기</button><button id="disable" disabled>모든 알림 끄기</button></div>
+<p id="result" role="status"></p>
+<p>알림이 안 보이면 macOS 또는 Windows 알림 설정에서 브라우저 알림과 방해 금지 모드를 확인하세요.</p>
+<nav aria-label="버전 및 정책">
+<a href="https://leejongyoung.github.io/AI4All/releases.html#v1-1-0" target="_blank" rel="noreferrer">1.1.0 릴리스 노트</a>
+<a href="https://leejongyoung.github.io/AI4All/privacy.html#alerts" target="_blank" rel="noreferrer">개인정보 처리방침</a>
+<a href="https://leejongyoung.github.io/AI4All/terms.html" target="_blank" rel="noreferrer">이용약관</a>
+</nav>
+<p class="credit"><time datetime="2026-12-15">2026년 12월 15일</time> · 마루가 독립적으로 개발한 확장 프로그램입니다. 정부 기관이나 각 AI 서비스 제공사가 운영하지 않습니다.</p>
+<dialog id="consent" aria-labelledby="consent-title" aria-describedby="disclosure">
+<h2 id="consent-title"></h2>
+<div id="disclosure">
+<strong id="domain"></strong>
+<p>알림을 켜면 이 사이트의 현재 탭과 앞으로 여는 탭에서 중지 버튼과 완료 표시를 확인합니다. 질문이나 답변 본문은 읽지 않습니다.</p>
+<p>이 기기에 켜짐 설정만 저장하고, 알림을 누를 때 원래 탭을 찾기 위해 서비스·탭·문서 식별자를 사용합니다. 이 정보는 외부 서버에 보내지 않습니다.</p>
+<p>언제든 여기서 끄면 감지를 멈추고 설정과 해당 사이트 권한을 해제합니다.</p>
+</div>
+<div class="tools"><button id="cancel" autofocus>취소</button><button id="approve">동의하고 권한 요청</button></div>
+</dialog>
+</main><script src="services.js"></script><script src="permissions.js"></script><script src="settings.js"></script></html>

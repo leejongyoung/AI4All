@@ -48,3 +48,4 @@ get('copy').onclick = async () => {
   }
 }
 selectService(services[0])
+get('alerts').onclick = () => chrome.runtime.openOptionsPage()

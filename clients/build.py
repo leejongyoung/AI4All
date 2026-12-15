@@ -51,11 +51,18 @@ def mac(work):
         print('smoke',exe,subprocess.run([exe,'--smoke-test'],timeout=32).returncode,flush=True)
 def extension(work):
     root=work/'extension'
-    shutil.copytree(src/'extension',root)
+    root.mkdir()
+    for name in ('manifest.json','popup.css','popup.html','popup.js','settings.css',
+                 'settings.html','settings.js','worker.js','observe.js','permissions.js'):
+        shutil.copyfile(src/'extension'/name,root/name)
     for s in services:
         image(s['id'],128,root/(s['id']+'.png'))
     for n in (16,32,48,128):
-        image('guide',n,root/f'icon{n}.png')
+        if n == 128:
+            run('magick',src/'icons/guide.png','-resize','114x114','-gravity','center',
+                '-background','none','-extent','128x128',root/'icon128.png')
+        else:
+            image('guide',n,root/f'icon{n}.png')
     entries = [dict(s, guides=[guide+'#'+k for k,v in topics.items() if v==i])
                for i,s in enumerate(services,1)]
     (root/'services.js').write_text('const services = '+json.dumps(entries,ensure_ascii=False,indent=2)+';\n')

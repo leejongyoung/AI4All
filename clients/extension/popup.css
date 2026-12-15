@@ -22,3 +22,11 @@ p{line-height:19px;font-size:13px;color:#414557;margin:6px 0 9px}
 footer{line-height:18px;font-size:12px;color:#49494e;margin-top:11px}
 a{color:inherit}
 button:hover,a:hover{filter:brightness(.93)}
+#alerts{margin-left:auto;font-size:13px;padding:2px 9px;background:white;border-radius:20px}
+header img{width:26px;height:26px}
+header{gap:6px}
+
+header h1{font-size:22px;font-weight:900}
+footer a{text-underline-offset:3px}
+:focus-visible{outline:3px solid #074ac6;outline-offset:2px}
+#copy:focus-visible{outline-color:#13131b}

@@ -43,6 +43,8 @@ def document(code,kind,home):
             if i:
                 status += ' <time datetime="2026-12-15">2026-12-15</time>'
                 extra = f'<a class="ref" href="{repo}/releases/tag/v{heading.split()[0]}">GitHub · SHA256SUMS.txt ↗</a>'
+        if kind=='privacy' and i==1:
+            extra = '<a class="ref" href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store · Limited Use ↗</a>'
         if kind=='privacy' and i==2:
             extra = '<a class="ref" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages ↗</a>'
         text = ''.join(f'<p>{escape(p)}</p>' for p in paragraphs)
