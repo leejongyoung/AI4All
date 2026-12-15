@@ -21,9 +21,7 @@ function choose() {
   methods.forEach((method,i) => button(method, () => {
     const card = cards[i]
     get('title').textContent = card.querySelector('h3').textContent + ' 추천'
-    const description = document.createElement('p')
-    description.textContent = card.querySelector('p').lastChild.textContent
-    box.replaceChildren(description, card.querySelector('a').cloneNode(true))
+    box.replaceChildren(card.querySelector('p').cloneNode(true),card.querySelector('a').cloneNode(true))
     button('다시 고르기', choose,box)
     box.querySelector('a').focus()
   }, box))
@@ -31,19 +29,52 @@ function choose() {
 }
 get('find').onclick = () => { dialog.showModal(); choose() }
 get('close').onclick = () => dialog.close()
+const extras = [
+  ['예약 전에 빈자리만 확인하기', '아직 예약은 하지 말고, 자리가 없다면 앞뒤로 30분 안에 가능한 시간도 물어봐 줘.'],
+  ['신청 기한과 공식 공고까지 확인하기', '지금 신청할 수 있는 사업만 골라 마감일과 공식 공고 링크를 붙여 줘. 확인되지 않은 내용은 따로 표시해 줘.'],
+  ['출발지부터 도착지까지 걸리는 시간 비교하기', '서울역에서 강릉 경포해변까지 갈 거야. 역이나 터미널까지 이동하는 시간과 환승 대기 시간을 포함해서 표로 보여 줘.']
+]
+let selected = 0
+function renderQuestion() {
+  const [hint, sentence] = extras[selected]
+  get('hint').textContent = hint
+  get('question').textContent = examples[selected] + (get('extend').checked ? ' ' + sentence : '')
+  get('copy').textContent = '질문 복사'
+}
+get('extend').onchange = renderQuestion
 const tabs = cards.map((card,i) => button(card.querySelector('h3').textContent, () => {
   tabs.forEach((tab,j) => tab.setAttribute('aria-pressed',i===j))
-  get('question').textContent = examples[i]
-  get('copy').textContent = '질문 복사'
+  if (selected !== i) get('extend').checked = false
+  selected = i
+  renderQuestion()
 },get('choices')))
 tabs[0].click()
-get('copy').onclick = async () => {
-  const question = get('question')
-  try {
-    await navigator.clipboard.writeText(question.textContent)
-    get('copy').textContent = '복사 완료!'
-  } catch {
-    window.getSelection().selectAllChildren(question)
-    get('copy').textContent = '선택한 글을 복사하세요'
+
+function enableCopy(control, source) {
+  const label = control.textContent
+  let timer
+  control.onclick = async () => {
+    clearTimeout(timer)
+    const value = source.textContent
+    try {
+      await navigator.clipboard.writeText(value)
+      if (source.textContent !== value) return
+      control.textContent = '복사 완료!'
+    } catch {
+      window.getSelection().selectAllChildren(source)
+      control.textContent = '선택한 글 복사'
+    }
+    timer = setTimeout(() => { control.textContent = label }, 2400)
   }
 }
+enableCopy(get('copy'), get('question'))
+document.querySelectorAll('#tips blockquote').forEach(quote => {
+  const source = document.createElement('span')
+  source.textContent = quote.textContent
+  quote.replaceChildren(source)
+  const control = document.createElement('button')
+  control.textContent = '문장 복사'
+  control.setAttribute('aria-live', 'polite')
+  quote.append(control)
+  enableCopy(control, source)
+})
