@@ -1,6 +1,7 @@
 """Generate self-contained, indexable locale pages with Python 3.9+."""
 import json
 from html import escape
+from downloads import downloads, labels
 from pathlib import Path
 
 src = Path(__file__).resolve().parent
@@ -54,13 +55,14 @@ def home(d, code):
 <div class="actions"><button class="primary" id="find">{icon('magic')}{h[6]}</button><a class="secondary" href="#services">{h[7]} {icon('arrow')}</a></div></div>
 <img class="friends" src="friends.svg" width="650" height="490" alt=""></div></section>
 <section class="wrap block" id="services">{heading(s[0])}<div class="cards">{cards}</div>
-<p class="availability">{g[7]}</p></section>
+<p class="availability">{g[7]} <a href="#download"><u>{labels[code][0]} ↓</u></a></p></section>
 <section class="wrap block" id="examples">{heading(s[1])}
 <div id="choices" aria-label="{d['nav'][0]}" role="group"></div>
 <div class="sample"><p id="question" aria-live="polite"></p><button id="copy" aria-live="polite">{u[4]}</button></div>
 <label class="extra"><input type="checkbox" id="extend"><span id="hint"></span></label>
 <a class="guide-link" href="{page(code,True)}"><img src="flower.svg" width="44" height="44" alt=""><span><b>{g[0]}</b>{g[1]}</span>{icon('arrow')}</a></section>
 <section class="wrap block" id="tips">{heading(s[2])}<p class="lead">{s[3]}</p>{tips}</section>
+{downloads(code)}
 <section class="wrap block" id="faq">{heading(s[4])}{faq}</section>
 <dialog aria-labelledby="title"><button id="close" aria-label="{u[3]}">×</button><h2 id="title">{u[0]}</h2><div id="options"></div></dialog>"""
 
@@ -73,16 +75,19 @@ def handbook(d,code):
         translated = f'<blockquote>{example}</blockquote>' if code!='ko' else ''
         items+=f"""<section class="lesson" id="{key}" data-topic="{category}">
 <small>{g[3+category]}</small><h2><a href="#{key}">{title}</a></h2>
-<p>{note}</p>{translated}<blockquote lang="ko">{ko['lessons'][key][2]}</blockquote></section>"""
+<p>{note}</p>{translated}<blockquote lang="ko">{ko['lessons'][key][2]}</blockquote>
+<a class="try" target="_blank" rel="noopener" href="{providers[category-1][1]}">{d['openService'] % d['names'][category-1]} ↗</a></section>"""
     return f"""<div class="wrap book">
 
 <div class="bookhead"><div><h1>{g[0]}</h1><p>{g[1]}</p></div><img src="friends.svg" alt=""></div>
 <p class="notice">{g[2]}</p>
 <div class="filters" role="group" aria-label="{g[0]}">{filters}</div>
-{items}<p class="availability">{g[7]}</p><a class="back" href="{page(code)}#services">← {d['nav'][0]}</a></div>"""
+{items}{downloads(code)}<p class="availability">{g[7]}</p><a class="back" href="{page(code)}#services">← {d['nav'][0]}</a></div>"""
 
 def build(code,d,guide):
     image = "og.png?v=guide-01" if code=="ko" and not guide else "share-"+page(code,guide)[:-5]+".png"
+    if guide:
+        image += '?v=3'
     n,u,g,f = d['nav'],d['ui'],d['guide'],d['footer']
     title = g[0]+' · '+d['brand'] if guide else d['title']
     desc = g[1] if guide else d['desc']
@@ -111,7 +116,7 @@ def build(code,d,guide):
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{url(code,guide)}">
 <link rel="icon" href="flower.svg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/json" id="strings">{data}</script>
 <script defer src="app.js?v=2"></script></head>
 <body id="top">{art['defs']}

@@ -1,1 +1,8 @@
-{"parcel":1,"recycling":1,"transfer":2,"taxi":2,"school":3,"meeting":3}
+{
+  "call": 1,
+  "job": 1,
+  "benefits": 2,
+  "notice": 2,
+  "route": 3,
+  "compare": 3
+}

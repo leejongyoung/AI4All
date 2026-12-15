@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>모두의 AI 질문 도우미</title>
+<link rel="stylesheet" href="popup.css">
+<header><h1>모두의 AI 질문 도우미</h1><span>비공식</span></header>
+<div id="tabs" role="group" aria-label="서비스"></div>
+<label for="task">무엇을 할까요?</label>
+<select id="task"></select>
+<div class="row"><label for="editor">질문 다듬기</label><button id="reset">원문으로</button></div>
+<textarea id="editor" spellcheck="false"></textarea>
+<p id="note" role="status"></p>
+<div class="actions"><button id="copy">질문 복사</button><a id="open" target="_blank" rel="noopener noreferrer"></a></div>
+<footer><a id="guide" target="_blank" rel="noopener noreferrer">실전 가이드 ↗</a>창을 닫으면 작성 내용이 사라져요.</footer>
+<script src="services.js"></script>
+<script src="popup.js"></script>
+</html>

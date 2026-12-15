@@ -1,0 +1,5 @@
+[
+  {"id":"all","name":"A.ll","url":"https://all.adot.ai/","provider":"SKT"},
+  {"id":"talk","name":"톡톡박사","url":"https://ai4all.kakao.com/","provider":"Kakao"},
+  {"id":"ieum","name":"이음큐브","url":"https://ai.daum.net/moai?w=ai","provider":"KT"}
+]

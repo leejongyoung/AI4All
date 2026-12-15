@@ -10,7 +10,7 @@
     "Examples",
     "Tips",
     "FAQ",
-    "Life in Korea",
+    "AI playbook",
     "Official site"
   ],
   "hero": [
@@ -124,45 +124,46 @@
     "Copy Korean"
   ],
   "guide": [
-    "Life in Korea",
-    "From parcel updates to school notices, try these everyday prompts in Korean.",
-    "Replace the examples in brackets. Remove names, contact details and addresses before pasting any text.",
+    "AI playbook",
+    "Six ways to get better results from Korea’s three AI services, with prompts you can copy.",
+    "Replace the brackets and remove personal details before pasting. Verify any booking, application or payment yourself.",
     "All",
-    "Daily life",
-    "Transport",
-    "School & work",
+    "A.ll",
+    "톡톡박사",
+    "이음큐브",
     "This guide is multilingual. Language support, sign-up requirements and free access vary by provider. Check before you start."
   ],
   "lessons": {
-    "parcel": [
-      "Decode a delivery text",
-      "Remove names, addresses and links before pasting the message.",
-      "Explain this delivery text in simple Korean. List the status, pickup location and what I need to do. Don’t guess missing details."
+    "call": [
+      "Ask about a table without booking",
+      "When using A.ll to make a call, separate the inquiry from the booking. Give an exact date and a time window. An unanswered call is different from a full restaurant.",
+      "Call [restaurant and branch] to check availability for [4] at [6 pm] on [date]. Ask about times within [30 minutes] either way if full. Don’t book or leave my number. Report whether you got through, available times and anything still unknown."
     ],
-    "recycling": [
-      "Read a recycling notice",
-      "Use the notice for your building or neighborhood.",
-      "Make a table showing when and where to put out paper, plastic and food waste. If the notice doesn’t say, mark it for confirmation."
+    "job": [
+      "Find gaps in your job application",
+      "Paste the listing and your anonymized experience separately. Ask A.ll for evidence before drafting so you can catch exaggerated claims.",
+      "Separate required and preferred skills in [job post]. Quote supporting lines from [my experience] for each. Leave unsupported items blank. Ask one question about the most important gap. Don’t invent numbers or results."
     ],
-    "transfer": [
-      "Find a route with fewer transfers",
-      "Replace the station names with your own.",
-      "Compare the fastest route from [Seoul Station] to [Seongsu Station] with one that has fewer transfers. Include transfer stations, walking time and whether the information is live."
+    "benefits": [
+      "Weed out expired benefits",
+      "Give 톡톡박사 a location and date. Follow up in the same chat by asking for the sentence that proves applications are open. Check it on the original site.",
+      "Find up to three [employment programs] open in [area] on [date]. List agency, eligibility, application dates and official links in a table. Exclude expired or previous-year notices. Separate unverified results and don’t assume I qualify."
     ],
-    "taxi": [
-      "Tell a taxi driver where to stop",
-      "Check the landmark and exit number first.",
-      "Write one short, polite sentence in Korean asking a taxi driver to drop me near [Gwanghwamun Station, Exit 2]."
+    "notice": [
+      "Spot changes in a group notice",
+      "Paste both notices into 톡톡박사 yourself. Don’t assume it can read other chats. A missing detail doesn’t necessarily mean a cancellation.",
+      "Compare [old notice] with [new notice]. Show dates, locations and supplies before and after. Mark missing details as “not mentioned”. Write a two-line update for the group and one question for the organizer."
     ],
-    "school": [
-      "Read a school notice",
-      "Remove the child’s name and class before pasting the notice.",
-      "Turn this notice into a checklist of supplies, deadlines and replies needed from a guardian. Keep dates as written."
+    "route": [
+      "Compare door-to-door travel times",
+      "Set an arrival deadline in 이음큐브. Station-to-station times leave out connections. Check schedules with the operator before buying.",
+      "I need to get from [Seoul City Hall] to [Gyeongpo Beach] by [11 am] on [date]. Compare train and bus times and costs, including local travel at both ends, waiting and the main journey. Include schedule sources and lookup times. Label estimates."
     ],
-    "meeting": [
-      "Reschedule a meeting",
-      "Replace the dates and times with your own.",
-      "Write a polite two-sentence message in Korean asking to move the meeting from [Tuesday at 2 pm] to [Wednesday at 10 am]. Don’t invent a reason."
+    "compare": [
+      "Look beyond the advertised price",
+      "Paste both plans into 이음큐브. After the first comparison, ask if the ranking changes without discounts.",
+      "Compare [plan A] and [plan B] over [12 months]. Show setup fees, monthly charges, discount periods, full rates and the total calculation. Exclude partner card discounts. Flag missing costs instead of treating them as zero."
     ]
-  }
+  },
+  "openService": "Try it in %s"
 }

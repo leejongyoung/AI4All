@@ -14,7 +14,7 @@ class Tags(HTMLParser):
         self.nodes.append((tag,dict(attrs)))
 
 root = Path(__file__).resolve().parent.parent
-pages = {p.name:Tags(p).nodes for p in root.glob('*.html')}
+pages = {p.name:Tags(p).nodes for p in root.glob('*.html') if p.name!='privacy.html'}
 for name,nodes in pages.items():
     lang = next(a['lang'] for tag,a in nodes if tag=='html')
     alternates = {a['hreflang']:a['href'] for tag,a in nodes if tag=='link' and a.get('hreflang')}

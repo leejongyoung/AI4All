@@ -1,0 +1,4 @@
+all https://apps.apple.com/kr/app/id1615345993 (all.svg, redrawn)
+talk https://t1.kakaocdn.net/aoa/prod/web/latest/favicon-512.png
+ieum https://search1.daumcdn.net/search/statics/common/eeumcube/head/android-chrome-512x512.png
+guide https://ai4all.go.kr/assets/img/favicon.svg

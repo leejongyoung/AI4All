@@ -1,0 +1,24 @@
+*{box-sizing:border-box}
+body{width:390px;background:#fffaef;color:#13131b;margin:0;padding:19px;font:15px/1.45 system-ui,sans-serif;letter-spacing:-.035em}
+header,.row,.actions,footer,#tabs{display:flex;justify-content:space-between;align-items:center;gap:9px}
+h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.06em}
+header span{font-size:12px;border-radius:20px;padding:3px 10px;background:#ffdb44;border:1.8px solid;font-weight:750}
+button,select,textarea,.actions a{font:inherit;color:inherit;letter-spacing:inherit;background:white;border:2px solid #13131b;border-radius:11px}
+button,a,select{font-weight:750;cursor:pointer}
+#tabs{margin:17px 0}
+#tabs button{display:grid;justify-items:center;gap:4px;padding:9px 2px;flex:1}
+img{width:40px;height:40px;border-radius:10px}
+#tabs [aria-pressed=true]{background:#c8deff;box-shadow:3px 3px #13131b}
+#tabs button:nth-child(2)[aria-pressed=true]{background:#ffe67b}
+#tabs button:nth-child(3)[aria-pressed=true]{background:#ffc4d9}
+label{font-weight:800}
+select,textarea{display:block;width:100%;padding:9px;margin-top:6px}
+textarea{height:132px;resize:none;font-size:14px;line-height:1.55}
+.row{margin-top:14px}
+#reset{font-size:13px;background:none;border:none;text-decoration:underline;padding:0 3px}
+p{font-size:13px;color:#414557;margin:8px 0 14px}
+.actions>*{flex:1;text-align:center;padding:10px 0;text-decoration:none;font-weight:800;box-shadow:3px 3px #13131b}
+#copy{background:#2856ea;color:white}
+footer{font-size:12px;color:#49494e;margin-top:18px}
+a{color:inherit}
+button:hover,a:hover{filter:brightness(.93)}

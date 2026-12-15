@@ -170,3 +170,12 @@ html:not(:lang(ko)) .copy p{font-size:15px}
 .bookhead{padding-top:42px}
 @media(max-width:470px){.filters{gap:6px}.filters button{font-size:13px;padding:7px 10px}}
 @media(max-width:349px){.language summary svg{display:none}}
+.try{display:inline-block;color:#224ecd;font-weight:800;margin:2px 0 26px}.try:hover{text-decoration:underline}
+.downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.downloads a{display:grid;align-content:start;gap:6px;background:white;border:var(--line);border-radius:15px;padding:20px;box-shadow:3px 3px}
+.downloads strong{font-size:21px}
+.downloads a:hover{background:#ffdf59}
+.downloads span,.policies{font-size:15px}
+.policies a{text-decoration:underline;text-underline-offset:3px}
+.book #download{width:100%}
+@media(max-width:850px){.downloads{grid-template-columns:1fr}}

@@ -2,8 +2,8 @@
 <html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>韓国生活ガイド · みんなのAI</title>
-<meta name="description" content="宅配の通知から学校のお便りまで、韓国語で使える質問例です。">
+<title>AI実践ガイド · みんなのAI</title>
+<meta name="description" content="3つのAIを使い分ける6つのコツ。質問例をコピーして試せます。">
 <meta name="theme-color" content="#fffaef">
 <link rel="canonical" href="https://leejongyoung.github.io/AI4All/guide-ja.html">
 <link rel="alternate" hreflang="en" href="https://leejongyoung.github.io/AI4All/guide-en.html">
@@ -14,17 +14,17 @@
 <link rel="alternate" hreflang="x-default" href="https://leejongyoung.github.io/AI4All/guide.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="韓国生活ガイド · みんなのAI">
-<meta property="og:description" content="宅配の通知から学校のお便りまで、韓国語で使える質問例です。">
-<meta property="og:image" content="https://leejongyoung.github.io/AI4All/share-guide-ja.png">
+<meta property="og:title" content="AI実践ガイド · みんなのAI">
+<meta property="og:description" content="3つのAIを使い分ける6つのコツ。質問例をコピーして試せます。">
+<meta property="og:image" content="https://leejongyoung.github.io/AI4All/share-guide-ja.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="韓国生活ガイド · みんなのAI">
+<meta property="og:image:alt" content="AI実践ガイド · みんなのAI">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://leejongyoung.github.io/AI4All/guide-ja.html">
 <link rel="icon" href="flower.svg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/json" id="strings">{"ui": ["どの方法が便利ですか？", "おすすめは%s", "選び直す", "閉じる", "質問をコピー", "コピーしました", "選択範囲をコピー", "例文をコピー", "言語", "ホーム", "韓国語をコピー"], "methods": ["電話やSMSで頼む", "カカオトークで相談する", "ウェブで検索・比較する"], "questions": ["お店に電話して、土曜日の午後6時に4人分の席が空いているか確認して。", "初めての就職活動中です。若者向けの就職支援制度と申請に必要な書類を教えて。", "ソウルから江陵まで、鉄道とバスの所要時間と料金を比較して。"], "extras": [["空席の確認だけを依頼する", "まだ予約はしないで。満席なら前後30分以内で空いている時間も聞いて。"], ["締め切りと公式情報を確認する", "受付中の制度だけを挙げ、期限と公式の募集案内へのリンクを付けて。未確認の情報は分けて。"], ["目的地までの総所要時間を比べる", "ソウル駅から江陵の鏡浦海岸まで行きます。ターミナルまでの移動や乗り換えの待ち時間も含めて表にして。"]]}</script>
 <script defer src="app.js?v=2"></script></head>
 <body id="top"><svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
@@ -41,21 +41,28 @@
 <a class="official" href="https://ai4all.go.kr/" target="_blank" rel="noopener">公式サイト <svg aria-hidden="true"><use href="#out"/></svg></a></div></header>
 <main><div class="wrap book">
 
-<div class="bookhead"><div><h1>韓国生活ガイド</h1><p>宅配の通知から学校のお便りまで、韓国語で使える質問例です。</p></div><img src="friends.svg" alt=""></div>
-<p class="notice">角括弧の中を書き換え、名前や連絡先、住所を消してから使いましょう。</p>
-<div class="filters" role="group" aria-label="韓国生活ガイド"><button data-filter="0" aria-pressed="true">すべて</button><button data-filter="1" aria-pressed="false">暮らし</button><button data-filter="2" aria-pressed="false">交通</button><button data-filter="3" aria-pressed="false">学校・仕事</button></div>
-<section class="lesson" id="parcel" data-topic="1">
-<small>暮らし</small><h2><a href="#parcel">宅配の通知を読み解く</a></h2>
-<p>名前、住所、リンクを消してから貼り付けてください。</p><blockquote>次の宅配通知をやさしい韓国語で説明して。配送状況、受取場所、必要な対応に分け、書かれていないことは推測しないで。</blockquote><blockquote lang="ko">다음 택배 문자를 쉬운 한국어로 풀어 줘. 배송 상태, 수령 장소, 내가 할 일을 구분하고 문자에 없는 정보는 추측하지 마.</blockquote></section><section class="lesson" id="recycling" data-topic="1">
-<small>暮らし</small><h2><a href="#recycling">ごみ出しの案内を読む</a></h2>
-<p>お住まいの建物や地域の案内を添えてください。</p><blockquote>紙、プラスチック、生ごみをいつどこに出せばよいか、案内に沿って表にして。記載がなければ「要確認」と書いて。</blockquote><blockquote lang="ko">아래 안내문에서 종이, 플라스틱, 음식물 쓰레기를 언제 어디에 내놓는지 표로 정리해 줘. 적혀 있지 않으면 확인 필요라고 써 줘.</blockquote></section><section class="lesson" id="transfer" data-topic="2">
-<small>交通</small><h2><a href="#transfer">乗り換えの少ない経路を探す</a></h2>
-<p>出発駅と到着駅を実際の駅名に書き換えてください。</p><blockquote>[ソウル駅]から[聖水駅]までの最速ルートと乗り換えの少ないルートを比較して。乗換駅、徒歩時間、リアルタイム情報かどうかも教えて。</blockquote><blockquote lang="ko">[서울역]에서 [성수역]까지 가장 빠른 경로와 환승이 적은 경로를 비교해 줘. 각 경로의 환승역과 걷는 시간을 알려 주고, 실시간 정보인지 표시해 줘.</blockquote></section><section class="lesson" id="taxi" data-topic="2">
-<small>交通</small><h2><a href="#taxi">タクシーで降りる場所を伝える</a></h2>
-<p>場所と出口番号を確認してください。</p><blockquote>タクシーの運転手さんに[光化門駅2番出口]の近くで降りたいと伝える、短く丁寧な韓国語の一文を作って。</blockquote><blockquote lang="ko">택시 기사님께 [광화문역 2번 출구] 근처에서 내리고 싶다고 말할 수 있게 짧고 공손한 한국어 한 문장으로 써 줘.</blockquote></section><section class="lesson" id="school" data-topic="3">
-<small>学校・仕事</small><h2><a href="#school">学校のお便りを整理する</a></h2>
-<p>子どもの氏名とクラスを消してから貼り付けてください。</p><blockquote>持ち物、提出期限、保護者が返答する内容をチェックリストにして。日付は原文のまま書いて。</blockquote><blockquote lang="ko">이 알림장을 읽고 준비물, 제출 기한, 보호자가 답해야 할 내용을 체크리스트로 만들어 줘. 날짜는 원문 그대로 써 줘.</blockquote></section><section class="lesson" id="meeting" data-topic="3">
-<small>学校・仕事</small><h2><a href="#meeting">予定の変更をお願いする</a></h2>
-<p>日時を自分の予定に合わせてください。</p><blockquote>[火曜午後2時]の会議を[水曜午前10時]に変更できるか、丁寧な韓国語で2文のメッセージにして。理由は作らないで。</blockquote><blockquote lang="ko">[화요일 오후 2시] 회의를 [수요일 오전 10시]로 옮길 수 있는지 묻는 정중한 한국어 메시지를 써 줘. 두 문장으로 쓰고 이유는 지어내지 마.</blockquote></section><p class="availability">このガイドは多言語対応です。各サービスの対応言語、登録条件、無料の範囲は提供元にご確認ください。</p><a class="back" href="ja.html#services">← サービス</a></div></main>
+<div class="bookhead"><div><h1>AI実践ガイド</h1><p>3つのAIを使い分ける6つのコツ。質問例をコピーして試せます。</p></div><img src="friends.svg" alt=""></div>
+<p class="notice">角括弧の中を書き換え、個人情報を削除してから貼り付けてください。予約・申請・支払いはご自身で確認しましょう。</p>
+<div class="filters" role="group" aria-label="AI実践ガイド"><button data-filter="0" aria-pressed="true">すべて</button><button data-filter="1" aria-pressed="false">A.ll</button><button data-filter="2" aria-pressed="false">톡톡박사</button><button data-filter="3" aria-pressed="false">이음큐브</button></div>
+<section class="lesson" id="call" data-topic="1">
+<small>A.ll</small><h2><a href="#call">予約せず空席だけ確認する</a></h2>
+<p>A.llの電話代行では問い合わせと予約を分けましょう。日付と許容時間を明示し、電話がつながらなかった場合と満席を区別します。</p><blockquote>[店名・支店]に[日付]の[18時]に[4人]で入れるか電話で確認して。満席なら前後[30分]も聞いて。予約や連絡先の伝達はしないで。通話の成否、空き時間、未確認事項を分けて教えて。</blockquote><blockquote lang="ko">[식당 이름·지점]에 [날짜] [오후 6시] [4명] 자리가 있는지 전화로 문의만 해 줘. 없으면 앞뒤 [30분] 안의 시간도 물어봐 줘. 예약하거나 내 연락처를 남기지 마. 통화가 됐는지, 확인한 시간, 아직 모르는 내용을 나눠 알려 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://all.adot.ai/">A.llで試す ↗</a></section><section class="lesson" id="job" data-topic="1">
+<small>A.ll</small><h2><a href="#job">応募条件に足りない経験を見つける</a></h2>
+<p>求人と匿名化した経験を分けてA.llに貼り付け、応募文を書く前に裏付けを確認しましょう。</p><blockquote>[求人]の必須条件と歓迎条件を分け、[私の経験]から根拠となる文を引用して。根拠がなければ空欄にし、最も重要な空欄について一つだけ質問して。数値や実績は作らないで。</blockquote><blockquote lang="ko">[채용 공고]의 필수 조건과 우대 조건을 구분해 줘. 각 조건 옆에 [내 경험]에서 근거가 되는 문장을 그대로 인용해 줘. 근거가 없으면 빈칸으로 두고, 가장 중요한 빈칸을 채울 질문 하나만 해 줘. 숫자나 성과를 만들지 마.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://all.adot.ai/">A.llで試す ↗</a></section><section class="lesson" id="benefits" data-topic="2">
+<small>톡톡박사</small><h2><a href="#benefits">期限切れの支援制度を除く</a></h2>
+<p>톡톡박사に地域と基準日を伝え、受付中と判断した根拠の一文を追加で尋ねます。公式の募集案内でも確認してください。</p><blockquote>[基準日]に[地域]で受付中の[就職支援]を最大3件探して。担当機関、対象者、受付期間、公式リンクを表にして。前年の案内と締め切り済みのものを除き、未確認情報を分けて。私の資格は断定しないで。</blockquote><blockquote lang="ko">[기준일] 현재 [지역]에서 신청할 수 있는 [취업 지원] 사업을 최대 3개 찾아 줘. 담당 기관, 대상, 접수 기간, 공식 공고 링크를 표로 보여 줘. 지난해 공고와 마감된 사업은 빼고, 확인할 수 없으면 후보와 분리해 줘. 내 자격은 단정하지 마.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://ai4all.kakao.com/">톡톡박사で試す ↗</a></section><section class="lesson" id="notice" data-topic="2">
+<small>톡톡박사</small><h2><a href="#notice">グループのお知らせの変更点を探す</a></h2>
+<p>톡톡박사に新旧の案内を自分で貼り付けます。他のトークが読めるとは限りません。記載漏れと中止を区別しましょう。</p><blockquote>[旧案内]と[新案内]の日付、場所、持ち物を変更前後で比較して。新しい案内にない項目は「記載なし」とし、グループ向けに2行の要約と主催者への質問を一つ書いて。</blockquote><blockquote lang="ko">[이전 공지]와 [수정 공지]를 비교해 날짜·장소·준비물을 변경 전과 후로 나눠 줘. 새 공지에 없는 정보는 ‘언급 없음’으로 적어 줘. 마지막에 단체방에 보낼 두 줄 요약과 주최자에게 확인할 질문 하나를 써 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://ai4all.kakao.com/">톡톡박사で試す ↗</a></section><section class="lesson" id="route" data-topic="3">
+<small>이음큐브</small><h2><a href="#route">出発地から目的地までの時間を比べる</a></h2>
+<p>이음큐브に到着期限を伝えます。駅までの移動も含め、購入前に運行会社の時刻表を確認してください。</p><blockquote>[日付]の[11時]までに[ソウル市庁]から[鏡浦海岸]へ行きたい。鉄道とバスの両方で、駅までの移動、待ち時間、本線、最後の移動を含む時間と料金を比較して。時刻表の出典と確認時刻を書き、推定値を区別して。</blockquote><blockquote lang="ko">[날짜] [오전 11시]까지 [서울시청]에서 [강릉 경포해변]으로 가야 해. 열차와 버스 각각 첫 이동, 대기, 본선, 마지막 이동을 나눠 총시간과 요금을 비교해 줘. 시간표 출처와 조회 시각을 적고 실시간으로 확인하지 못한 값은 추정이라고 표시해 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://ai.daum.net/moai?w=ai">이음큐브で試す ↗</a></section><section class="lesson" id="compare" data-topic="3">
+<small>이음큐브</small><h2><a href="#compare">表示価格の条件を見抜く</a></h2>
+<p>이음큐브に2つの料金表を貼り、比較の後で「割引なしだと順位は変わる？」と聞いてみましょう。</p><blockquote>[プランA]と[プランB]を[12か月]で比較して。初期費用、月額、割引期間、割引後の通常料金と合計の計算式を示して。提携カード割引を除き、不明な費用はゼロにせず要確認として。</blockquote><blockquote lang="ko">[요금제 A]와 [요금제 B]를 [12개월] 기준으로 비교해 줘. 가입비, 월 요금, 할인 기간, 할인 종료 후 요금을 구분하고 합계 계산식을 보여 줘. 제휴 카드 할인은 제외해 줘. 빠진 비용은 0원으로 처리하지 말고 확인할 항목으로 남겨 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://ai.daum.net/moai?w=ai">이음큐브で試す ↗</a></section><section id="download" class="wrap block"><h2><span class="burst">✳</span>アプリと拡張機能</h2><p>韓国語の非公式ツールです。質問をコピーして各サービスで使えます。</p>
+<div class="downloads"><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.0/AI4All-Chrome.zip"><strong>Chrome · Edge ↓</strong><span>ZIPを展開して開発者モードで追加</span></a><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.0/AI4All-macOS.dmg"><strong>macOS ↓</strong><span>macOS 14以上・未公証</span></a><a href="https://github.com/leejongyoung/AI4All/releases/download/v1.0.0/AI4All-Windows-x64.exe"><strong>Windows ↓</strong><span>Windows x64・WebView2必須・未署名試用版</span></a></div><div class="policies"><a href="https://github.com/leejongyoung/AI4All/tree/main/clients">導入方法と制限 ↗</a> · <a href="privacy.html">拡張機能のプライバシー方針</a></div></section><p class="availability">このガイドは多言語対応です。各サービスの対応言語、登録条件、無料の範囲は提供元にご確認ください。</p><a class="back" href="ja.html#services">← サービス</a></div></main>
 <footer><div class="wrap">韓国の「모두의 AI」を紹介する非公式ガイドです。 <a href="https://ai4all.go.kr/partners.html">出典・みんなのAI</a><a href="https://ai4all.go.kr/">公式サイト ↗</a><a href="#top">上へ ↑</a></div></footer>
 </body></html>
