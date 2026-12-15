@@ -2,6 +2,7 @@
 import json
 import publications as docs
 from html import escape
+from film import film
 from downloads import downloads, labels
 from pathlib import Path
 
@@ -63,6 +64,7 @@ def home(d, code):
 <label class="extra"><input type="checkbox" id="extend"><span id="hint"></span></label>
 <a class="guide-link" href="{page(code,True)}"><img src="flower.svg?v=4" width="44" height="44" alt=""><span><b>{g[0]}</b>{g[1]}</span>{icon('arrow')}</a></section>
 <section class="wrap block" id="tips">{heading(s[2])}<p class="lead">{s[3]}</p>{tips}</section>
+{film(code)}
 {downloads(code)}
 <section class="wrap block" id="faq">{heading(s[4])}{faq}</section>
 <dialog aria-labelledby="title"><button id="close" aria-label="{u[3]}">×</button><h2 id="title">{u[0]}</h2><div id="options"></div></dialog>"""
@@ -127,7 +129,7 @@ def build(code,d,guide,kind=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{canonical(code)}">
 <link rel="icon" href="flower.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="flower.png">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script type="application/json" id="strings">{data}</script>
 <script defer src="app.js?v=2"></script></head>
 <body id="top">{art['defs']}
