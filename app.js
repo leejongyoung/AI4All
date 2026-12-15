@@ -126,3 +126,32 @@ if (cinema?.showModal) {
     home.append(player)
   }
 }
+
+const picks = [...document.querySelectorAll('.picks button')]
+for (const pick of picks) {
+  pick.onclick = () => {
+    history.replaceState(null, "", "#video-" + pick.id.slice(5))
+    for (const item of picks) {
+      const panel = get(item.getAttribute('aria-controls'))
+      item.setAttribute('aria-pressed', item === pick)
+      if (item !== pick) panel.querySelector('video').pause()
+      panel.hidden = item !== pick
+    }
+  }
+}
+document.addEventListener('play', event => {
+  if (event.target.tagName !== 'VIDEO') return
+  for (const video of document.querySelectorAll('video')) {
+    if (video !== event.target) video.pause()
+  }
+}, true)
+
+function selectLinkedClip() {
+  const target = picks.find(item => '#video-' + item.id.slice(5) === location.hash)
+  if (target) {
+    target.click()
+    get('videos').scrollIntoView()
+  }
+}
+window.addEventListener('hashchange', selectLinkedClip)
+selectLinkedClip()

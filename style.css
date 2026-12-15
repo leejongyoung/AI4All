@@ -262,3 +262,25 @@ body:lang(zh),body:lang(ja){word-break:normal}
 .downloads strong i{margin-left:auto;width:auto;height:auto;background:none;font-style:normal}
 html:has(#cinema[open]){overflow:hidden}
 :focus-visible{outline:3px solid #a12c76;outline-offset:4px}
+
+/* Hands-on video lessons */
+#videos h2{margin-bottom:12px}
+.book #videos{padding:22px 0 44px}
+.reel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;margin-top:24px}
+.picks{grid-column:2;grid-row:1;display:grid;align-content:start;gap:14px}
+.picks button{display:grid;text-align:left;gap:5px;font-size:20px;font-weight:800;border-radius:16px;padding:20px;line-height:1.35}
+.picks button span{font-size:15px;font-weight:700}
+.picks button[aria-pressed=true]{box-shadow:4px 4px;background:#badbff}
+.picks button:nth-child(2)[aria-pressed=true]{background:#ffb6d4}
+.picks button:nth-child(3)[aria-pressed=true]{background:#ffe066}
+.picks button:hover{border-color:var(--blue)}
+.demo video{display:block;width:100%;height:auto;border-radius:18px;border:var(--line);background:var(--ink)}
+.demo blockquote{margin:20px 0 12px;padding:16px;font:550 16px/1.6 P,sans-serif;word-break:keep-all;border-radius:0 12px 12px 0}
+.demo .try{font-size:16px;font-weight:800;color:var(--blue)}
+@media(max-width:760px){
+.reel{display:flex;flex-direction:column;gap:16px}
+.picks{gap:8px}
+.picks button{font-size:16px;padding:10px 12px;grid-template-columns:105px 1fr;align-items:center}
+.picks button span{font-size:12px}
+.demo blockquote{align-items:stretch}
+}

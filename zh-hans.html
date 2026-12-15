@@ -24,9 +24,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://leejongyoung.github.io/AI4All/zh-hans.html">
 <link rel="icon" href="flower.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="flower.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="application/json" id="strings">{"ui": ["你习惯哪种方式？", "推荐使用%s", "重新选择", "关闭", "复制问题", "已复制", "复制选中内容", "复制示例", "选择语言", "首页", "复制韩文"], "methods": ["打电话或发短信", "使用 KakaoTalk 对话", "在线搜索比较"], "questions": ["请打电话问餐厅，周六晚上六点还有四个人的座位吗？", "我在找第一份工作。有哪些青年就业支持项目？申请需要什么材料？", "请比较从首尔到江陵坐火车和大巴的时间和费用。"], "extras": [["只确认是否有座位", "先不要预订。如果客满，请问前后半小时内还有没有空位。"], ["补充截止日期和官方公告", "只列出仍可申请的项目，附上截止日期和官方公告链接。单独标出无法核实的信息。"], ["比较全程用时", "我要从首尔站去江陵镜浦海滩。请用表格列出全程用时，包括到车站和换乘等待的时间。"]]}</script>
-<script defer src="app.js?v=3"></script></head>
+<script defer src="app.js?v=5"></script></head>
 <body id="top"><svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -61,6 +61,17 @@
 <div class="sample"><p id="question" aria-live="polite"></p><button id="copy" aria-live="polite">复制问题</button></div>
 <label class="extra"><input type="checkbox" id="extend"><span id="hint"></span></label>
 <a class="guide-link" href="guide-zh-hans.html"><img src="flower.svg?v=4" width="44" height="44" alt=""><span><b>AI 实战指南</b>三款 AI，六个技巧。复制示例，试试怎样提问和核对结果。</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
+<div class="wrap"><section id="videos" class="block"><h2><span class="burst" aria-hidden="true">✳</span>20 秒上手</h2><p>用虚构案例演示实际操作。复制视频中的韩语问题，自己试一试。</p>
+<div class="reel"><div class="picks"><button id="pick-job" aria-controls="clip-job" aria-pressed="true"><span>01　A.ll · 0:20</span>对照招聘要求和个人经历</button><button id="pick-notice" aria-controls="clip-notice" aria-pressed="false"><span>02　A.ll · 0:20</span>找出通知的改动</button><button id="pick-price" aria-controls="clip-price" aria-pressed="false"><span>03　이음큐브 · 0:20</span>比较套餐全年费用</button></div><div id="clip-job" class="demo" >
+<video aria-labelledby="pick-job" controls preload="none" playsinline poster="job.webp" src="job.mp4" width="1280" height="720"><track kind="subtitles" src="job-ko.vtt" srclang="ko" label="한국어"><track kind="subtitles" src="job-en.vtt" srclang="en" label="English"><track kind="subtitles" src="job-ja.vtt" srclang="ja" label="日本語"><track kind="subtitles" src="job-zh-hans.vtt" srclang="zh-hans" label="简体中文" default><track kind="subtitles" src="job-zh-hant.vtt" srclang="zh-hant" label="繁體中文"></video>
+<blockquote lang="ko">[채용 공고] 엑셀 필수, 영어 우대. [내 경험] 엑셀로 재고를 관리했어. 조건별로 경험의 근거를 한 줄씩 적고, 없는 근거는 ‘미확인’으로 표시해 줘. 다른 설명은 빼 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://all.adot.ai/">用A.ll试试 ↗</a></div><div id="clip-notice" class="demo" hidden>
+<video aria-labelledby="pick-notice" controls preload="none" playsinline poster="notice.webp" src="notice.mp4" width="1280" height="720"><track kind="subtitles" src="notice-ko.vtt" srclang="ko" label="한국어"><track kind="subtitles" src="notice-en.vtt" srclang="en" label="English"><track kind="subtitles" src="notice-ja.vtt" srclang="ja" label="日本語"><track kind="subtitles" src="notice-zh-hans.vtt" srclang="zh-hans" label="简体中文" default><track kind="subtitles" src="notice-zh-hant.vtt" srclang="zh-hant" label="繁體中文"></video>
+<blockquote lang="ko">[이전 공지] 토요일 2시, 1층, 물 지참. [수정 공지] 토요일 3시, 2층. 시간·장소·준비물을 각각 한 줄로 비교해 줘. 새 공지에 빠진 건 ‘언급 없음’으로 써 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://all.adot.ai/">用A.ll试试 ↗</a></div><div id="clip-price" class="demo" hidden>
+<video aria-labelledby="pick-price" controls preload="none" playsinline poster="price.webp" src="price.mp4" width="1280" height="720"><track kind="subtitles" src="price-ko.vtt" srclang="ko" label="한국어"><track kind="subtitles" src="price-en.vtt" srclang="en" label="English"><track kind="subtitles" src="price-ja.vtt" srclang="ja" label="日本語"><track kind="subtitles" src="price-zh-hans.vtt" srclang="zh-hans" label="简体中文" default><track kind="subtitles" src="price-zh-hant.vtt" srclang="zh-hant" label="繁體中文"></video>
+<blockquote lang="ko">가상 요금제 A는 첫 3개월 월 1만 원, 이후 월 3만 원. B는 매달 2만 원. 가입비는 둘 다 없어. 12개월 총액과 차액을 계산식과 함께 세 줄로만 알려 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://ai.daum.net/moai?w=ai">用이음큐브试试 ↗</a></div></div></section></div>
 <section class="wrap block" id="tips"><h2><span class="burst" aria-hidden="true">✳</span> AI 使用技巧</h2><p class="lead">如果回答不够理想，可以在同一对话里继续追问。</p><details open><summary>不知道该提供什么信息？</summary><p>安排旅行或规划菜单时，可以先让 AI 提问。</p><blockquote>先别急着回答。请逐一问我三个最重要的问题，等我回答后再问下一个。</blockquote></details><details><summary>怎样从长通知里找出待办事项？</summary><p>先删掉姓名和联系方式，再贴上通知。请 AI 引用原文，方便核对。</p><blockquote>请把申请对象、截止时间、所需材料和提交方式整理成表格。每项引用一句原文，没有写明的标注“未说明”。</blockquote></details><details><summary>不知道如何选择？</summary><p>换个优先条件，看看建议会不会改变。</p><blockquote>如果最看重费用和最看重时间，分别该选哪个？请列出费用差和节省的时间。</blockquote></details><details><summary>如何判断回答是否可信？</summary><p>亲自打开链接，核对发布机构、日期和引用内容。</p><blockquote>请区分已核实的事实和推测。给每项事实附上原文链接和发布日期。无法核实时请说明。</blockquote></details></section>
 <section class="wrap block" id="film"><div class="film">
 <div><b>Chrome · 0:20</b><h2 id="film-title">从提问到收到回复</h2><p>按自己的情况修改示例问题，收到回复后，点击通知即可回到对话。</p><small>回复通知需要 Chrome 扩展程序 v1.1.0 或更高版本。</small></div>

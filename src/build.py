@@ -1,5 +1,6 @@
 """Generate self-contained, indexable locale pages with Python 3.9+."""
 import json
+from tutorials import gallery
 import publications as docs
 from html import escape
 from film import film, spotlight
@@ -63,6 +64,7 @@ def home(d, code):
 <div class="sample"><p id="question" aria-live="polite"></p><button id="copy" aria-live="polite">{u[4]}</button></div>
 <label class="extra"><input type="checkbox" id="extend"><span id="hint"></span></label>
 <a class="guide-link" href="{page(code,True)}"><img src="flower.svg?v=4" width="44" height="44" alt=""><span><b>{g[0]}</b>{g[1]}</span>{icon('arrow')}</a></section>
+<div class="wrap">{gallery(d,code,providers)}</div>
 <section class="wrap block" id="tips">{heading(s[2])}<p class="lead">{s[3]}</p>{tips}</section>
 {film(code)}
 {downloads(code)}
@@ -84,6 +86,7 @@ def handbook(d,code):
     return f"""<div class="wrap book">
 
 <div class="bookhead"><div><h1>{g[0]}</h1><p>{g[1]}</p></div><img src="friends.svg" alt=""></div>
+{gallery(d,code,providers)}
 <p class="notice">{g[2]}</p>
 <div class="filters" role="group" aria-label="{g[0]}">{filters}</div>
 {items}{downloads(code)}<p class="availability">{g[7]}</p><a class="back" href="{page(code)}#services">← {d['nav'][0]}</a></div>"""
@@ -130,9 +133,9 @@ def build(code,d,guide,kind=None):
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="{canonical(code)}">
 <link rel="icon" href="flower.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="flower.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="application/json" id="strings">{data}</script>
-<script defer src="app.js?v=3"></script></head>
+<script defer src="app.js?v=5"></script></head>
 <body id="top">{art['defs']}
 <header><div class="wrap bar">
 <a class="brand" href="{page(code) if guide or kind else '#top'}"><img src="flower.svg?v=4" width="39" height="39" alt="">{d['brand']}</a>

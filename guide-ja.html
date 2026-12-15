@@ -24,9 +24,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://leejongyoung.github.io/AI4All/guide-ja.html">
 <link rel="icon" href="flower.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="flower.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="application/json" id="strings">{"ui": ["どの方法が便利ですか？", "おすすめは%s", "選び直す", "閉じる", "質問をコピー", "コピーしました", "選択範囲をコピー", "例文をコピー", "言語", "ホーム", "韓国語をコピー"], "methods": ["電話やSMSで頼む", "カカオトークで相談する", "ウェブで検索・比較する"], "questions": ["お店に電話して、土曜日の午後6時に4人分の席が空いているか確認して。", "初めての就職活動中です。若者向けの就職支援制度と申請に必要な書類を教えて。", "ソウルから江陵まで、鉄道とバスの所要時間と料金を比較して。"], "extras": [["空席の確認だけを依頼する", "まだ予約はしないで。満席なら前後30分以内で空いている時間も聞いて。"], ["締め切りと公式情報を確認する", "受付中の制度だけを挙げ、期限と公式の募集案内へのリンクを付けて。未確認の情報は分けて。"], ["目的地までの総所要時間を比べる", "ソウル駅から江陵の鏡浦海岸まで行きます。ターミナルまでの移動や乗り換えの待ち時間も含めて表にして。"]]}</script>
-<script defer src="app.js?v=3"></script></head>
+<script defer src="app.js?v=5"></script></head>
 <body id="top"><svg hidden xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
@@ -42,6 +42,17 @@
 <main><div class="wrap book">
 
 <div class="bookhead"><div><h1>AI実践ガイド</h1><p>3つのAIを使い分ける6つのコツ。質問例をコピーして試せます。</p></div><img src="friends.svg" alt=""></div>
+<section id="videos" class="block"><h2><span class="burst" aria-hidden="true">✳</span>20秒で試す使い方</h2><p>架空の例を実際のサービスに入力しました。動画の韓国語の質問をコピーして試せます。</p>
+<div class="reel"><div class="picks"><button id="pick-job" aria-controls="clip-job" aria-pressed="true"><span>01　A.ll · 0:20</span>求人と経験を照合する</button><button id="pick-notice" aria-controls="clip-notice" aria-pressed="false"><span>02　A.ll · 0:20</span>お知らせの変更点を探す</button><button id="pick-price" aria-controls="clip-price" aria-pressed="false"><span>03　이음큐브 · 0:20</span>割引プランの年間総額を比較</button></div><div id="clip-job" class="demo" >
+<video aria-labelledby="pick-job" controls preload="none" playsinline poster="job.webp" src="job.mp4" width="1280" height="720"><track kind="subtitles" src="job-ko.vtt" srclang="ko" label="한국어"><track kind="subtitles" src="job-en.vtt" srclang="en" label="English"><track kind="subtitles" src="job-ja.vtt" srclang="ja" label="日本語" default><track kind="subtitles" src="job-zh-hans.vtt" srclang="zh-hans" label="简体中文"><track kind="subtitles" src="job-zh-hant.vtt" srclang="zh-hant" label="繁體中文"></video>
+<blockquote lang="ko">[채용 공고] 엑셀 필수, 영어 우대. [내 경험] 엑셀로 재고를 관리했어. 조건별로 경험의 근거를 한 줄씩 적고, 없는 근거는 ‘미확인’으로 표시해 줘. 다른 설명은 빼 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://all.adot.ai/">A.llで試す ↗</a></div><div id="clip-notice" class="demo" hidden>
+<video aria-labelledby="pick-notice" controls preload="none" playsinline poster="notice.webp" src="notice.mp4" width="1280" height="720"><track kind="subtitles" src="notice-ko.vtt" srclang="ko" label="한국어"><track kind="subtitles" src="notice-en.vtt" srclang="en" label="English"><track kind="subtitles" src="notice-ja.vtt" srclang="ja" label="日本語" default><track kind="subtitles" src="notice-zh-hans.vtt" srclang="zh-hans" label="简体中文"><track kind="subtitles" src="notice-zh-hant.vtt" srclang="zh-hant" label="繁體中文"></video>
+<blockquote lang="ko">[이전 공지] 토요일 2시, 1층, 물 지참. [수정 공지] 토요일 3시, 2층. 시간·장소·준비물을 각각 한 줄로 비교해 줘. 새 공지에 빠진 건 ‘언급 없음’으로 써 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://all.adot.ai/">A.llで試す ↗</a></div><div id="clip-price" class="demo" hidden>
+<video aria-labelledby="pick-price" controls preload="none" playsinline poster="price.webp" src="price.mp4" width="1280" height="720"><track kind="subtitles" src="price-ko.vtt" srclang="ko" label="한국어"><track kind="subtitles" src="price-en.vtt" srclang="en" label="English"><track kind="subtitles" src="price-ja.vtt" srclang="ja" label="日本語" default><track kind="subtitles" src="price-zh-hans.vtt" srclang="zh-hans" label="简体中文"><track kind="subtitles" src="price-zh-hant.vtt" srclang="zh-hant" label="繁體中文"></video>
+<blockquote lang="ko">가상 요금제 A는 첫 3개월 월 1만 원, 이후 월 3만 원. B는 매달 2만 원. 가입비는 둘 다 없어. 12개월 총액과 차액을 계산식과 함께 세 줄로만 알려 줘.</blockquote>
+<a class="try" target="_blank" rel="noopener" href="https://ai.daum.net/moai?w=ai">이음큐브で試す ↗</a></div></div></section>
 <p class="notice">角括弧の中を書き換え、個人情報を削除してから貼り付けてください。予約・申請・支払いはご自身で確認しましょう。</p>
 <div class="filters" role="group" aria-label="AI実践ガイド"><button data-filter="0" aria-pressed="true">すべて</button><button data-filter="1" aria-pressed="false">A.ll</button><button data-filter="2" aria-pressed="false">톡톡박사</button><button data-filter="3" aria-pressed="false">이음큐브</button></div>
 <section class="lesson" id="call" data-topic="1">
